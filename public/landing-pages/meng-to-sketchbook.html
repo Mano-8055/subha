@@ -574,6 +574,81 @@ button{font:inherit}
   box-shadow:0 4px 24px rgba(0,0,0,.2);
   border-bottom:1px solid rgba(255,255,255,.08);
 }
+/* REPLACE*/
+/* ---------------- featured keepsake photo ---------------- */
+.keepsake{
+  max-width:1080px;margin:0 auto;
+  padding:0 clamp(20px,5vw,48px);
+  text-align:center;
+}
+.keepsake-frame{
+  margin:0 auto;max-width:860px;
+  padding:clamp(8px,1.5vw,16px);
+  background:rgba(255,252,244,.75);
+  border:1px solid var(--hairline);
+  border-radius:10px;
+  box-shadow:0 18px 42px rgba(58,44,26,.14), 0 4px 12px rgba(44,32,14,.08);
+}
+.keepsake-frame img{
+  width:100%;height:auto;display:block;
+  border-radius:6px;
+}
+.keepsake-caption{
+  margin:14px auto 0;font-size:13px;letter-spacing:var(--track-caps);
+  text-transform:uppercase;color:var(--ink-soft);
+}
+@media (max-width:640px){
+  .keepsake-caption{font-size:11px;letter-spacing:.14em}
+}
+
+/* ---------------- venue / location ---------------- */
+.venue{
+  max-width:1080px;margin:0 auto;
+  padding:0 clamp(20px,5vw,48px);
+  text-align:center;
+  scroll-margin-top:120px;
+}
+.venue-name{
+  font-family:var(--display);
+  font-size:clamp(26px,3vw,36px);
+  margin:0 0 8px;
+  font-weight:400;
+}
+.venue-address{
+  font-size:clamp(15px,1.5vw,17px);
+  line-height:1.6;
+  color:var(--ink-soft);
+  max-width:52ch;
+  margin:0 auto 22px;
+  font-weight:300;
+}
+.venue-map{
+  margin:0 auto 20px;max-width:860px;
+  padding:clamp(8px,1.2vw,12px);
+  background:rgba(255,252,244,.75);
+  border:1px solid var(--hairline);
+  border-radius:10px;
+  box-shadow:0 18px 42px rgba(58,44,26,.12), 0 4px 12px rgba(44,32,14,.06);
+}
+.venue-map iframe{
+  width:100%;height:clamp(280px,42vw,400px);
+  border:0;border-radius:6px;display:block;
+}
+.venue-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;
+  border:1px solid var(--hairline);
+  border-radius:999px;
+  background:rgba(255,252,244,.75);
+  font-size:12px;letter-spacing:var(--track-caps);
+  text-transform:uppercase;color:var(--ink);
+  transition:background-color .2s ease, border-color .2s ease;
+}
+.venue-btn:hover{
+  background:rgba(255,252,244,.98);
+  border-color:rgba(43,39,33,.32);
+}
+/* REPLACE*/
 .device-notice.hidden{display:none}
 @keyframes notice-slide{
   from{opacity:0;transform:translateY(-100%)}
@@ -601,11 +676,11 @@ button{font:inherit}
       <a href="#plates">Chapters</a>
       <a href="#about">Our Story</a>
       <div class="top-socials">
-        <a href="https://instagram.com/alphadeveloper8055" class="icon-btn" aria-label="Instagram" rel="noopener noreferrer" onclick="event.preventDefault(); window.top.location.href='https://instagram.com/alphadeveloper8055'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg></a>
-        <a href="https://github.com/alphadeveloper" class="icon-btn" aria-label="GitHub" rel="noopener noreferrer" onclick="event.preventDefault(); window.top.location.href='https://github.com/alphadeveloper'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
-        <a href="https://alphadeveloper.com" class="icon-btn" aria-label="Portfolio" rel="noopener noreferrer" onclick="event.preventDefault(); window.top.location.href='https://alphadeveloper.com'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10"/><polyline points="17 2 17 7 22 7"/><line x1="12" y1="22" x2="12" y2="14"/><line x1="9" y1="21" x2="9" y2="14"/><line x1="15" y1="21" x2="15" y2="14"/></svg></a>
-        <a href="mailto:alphadeveloper8055@gmail.com" class="icon-btn" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.4" y="4.6" width="19.2" height="14.8" rx="2.4"/><path d="m3.2 6.4 8.8 6.6 8.8-6.6"/></svg></a>
-      </div>
+  <a href="https://www.instagram.com/m_a_d_d_y_8055/" class="icon-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg></a>
+  <a href="https://github.com/Mano-8055" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+  <a href="https://manoportfolio-beta.vercel.app/" class="icon-btn" aria-label="Portfolio" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10"/><polyline points="17 2 17 7 22 7"/><line x1="12" y1="22" x2="12" y2="14"/><line x1="9" y1="21" x2="9" y2="14"/><line x1="15" y1="21" x2="15" y2="14"/></svg></a>
+  <a href="mailto:shankarmanogym@gmail.com" class="icon-btn" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.4" y="4.6" width="19.2" height="14.8" rx="2.4"/><path d="m3.2 6.4 8.8 6.6 8.8-6.6"/></svg></a>
+</div>
     </nav>
   </header>
 
@@ -613,7 +688,7 @@ button{font:inherit}
     <img class="botany l" src="meng-to-sketchbook/botany-left.png" alt="" aria-hidden="true">
     <img class="botany r" src="meng-to-sketchbook/botany-right.png" alt="" aria-hidden="true">
 
-    <p class="hero-kicker">AN INTERACTIVE 3D KEEPSAKE • CRAFTED IN WEBGL BY ALPHA DEVELOPER</p>
+    <p class="hero-kicker">AN INTERACTIVE 3D KEEPSAKE • CRAFTED IN WEBGL BY Mano Shankar</p>
 
     <div class="sb-wrap" id="sbWrap">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -686,10 +761,42 @@ button{font:inherit}
 
   <div class="rule" aria-hidden="true"></div>
 
+  <section id="poochoodal" class="keepsake">
+    <p class="section-label">3rd Month Milestone</p>
+    <div class="keepsake-frame">
+      <img src="/landing-pages/meng-to-sketchbook/poochoodal-3rd-month.png" alt="3rd Month Poochoodal Ceremony — Tradition, Grace, and Blessings">
+    </div>
+    <p class="keepsake-caption">Poochoodal Ceremony · Tradition, Grace &amp; Blessings</p>
+  </section>
+
+  <div class="rule short" aria-hidden="true"></div>
+
+
+  <section id="venue" class="venue">
+    <p class="section-label">Venue &amp; Directions</p>
+    <h2 class="venue-name">Surag Residency</h2>
+    <p class="venue-address">No. 27 to 29, Illupur Main Rd, Mannarpuram, Sangillyandapuram, Tiruchirappalli, Tamil Nadu 620020</p>
+    <div class="venue-map">
+      <iframe
+        title="Surag Residency Location Map"
+        src="https://maps.google.com/maps?q=10.7867982,78.6881835&amp;z=16&amp;output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <a class="venue-btn" href="https://www.google.com/maps/place/Surag+Residency/@10.7867982,78.6856086,17z/data=!4m9!3m8!1s0x3baaf53b07087207:0x743333cf7b54571c!5m2!4m1!1i2!8m2!3d10.7867982!4d78.6881835!16s%2Fg%2F11by_l4_30?entry=ttu" target="_blank" rel="noopener noreferrer">
+      Open in Google Maps
+    </a>
+  </section>
+
+   <div class="rule short" aria-hidden="true"></div>
+
   <section id="about" class="about">
     <div>
       <p class="section-label">Our Story</p>
-      <p class="bio">The Forever Book is an interactive 3D wedding album — a digital keepsake that captures the magic of your journey together through an experience that feels like holding a real book. Built with Three.js and WebGL by <strong>Alpha Developer</strong>, it transforms your memories into something you can turn, zoom, and explore just like a cherished photo album, but alive with motion and depth.</p>
+      <!-- <p class="bio">The Forever Book is an interactive 3D wedding album — a digital keepsake that captures the magic of your journey together through an experience that feels like holding a real book. Built with Three.js and WebGL by <strong>Alpha Developer</strong>, it transforms your memories into something you can turn, zoom, and explore just like a cherished photo album, but alive with motion and depth.</p> -->
+      <p class="bio" style="margin-top:1em;">Every page turn feels like holding a physical album, with delicate curls and an optical magnifying glass to linger over every smile and tradition. Made to be revisited for years to come as our little one grows.</p>
       <p class="bio" style="margin-top:1em;">Every page turn is a physics-based curl. The magnifying glass reveals details with optical realism. The book tilts and responds to your cursor. This isn't a slideshow — it's a keepsake crafted for the web, designed to be revisited on anniversaries for decades to come.</p>
     </div>
     <img class="bloom" src="meng-to-sketchbook/bloom.png" alt="" aria-hidden="true">
@@ -703,7 +810,7 @@ button{font:inherit}
   </section>
 
   <div class="rule short" aria-hidden="true"></div>
-  <p class="foot" id="contact">Alpha Developer · The Forever Book · <a href="mailto:alphadeveloper8055@gmail.com" class="bio-link">alphadeveloper8055@gmail.com</a></p>
+  <p class="foot" id="contact">Alpha Developer · The Forever Book · <a href="mailto:shankarmanogym@gmail.com" class="bio-link">shankarmanogym@gmail.com</a></p>
   <p class="foot" style="margin-top:8px;font-size:10px;opacity:.5;">Crafted with Three.js &amp; WebGL by Alpha Developer — Custom 3D Web Experiences</p>
 </main>
 
@@ -718,15 +825,15 @@ button{font:inherit}
 const Q=new URLSearchParams(location.search);
 const DIR='meng-to-sketchbook/';
 const PAGES=[
-  {file:'marina-bay-sands.png',   title:'CHAPTER I • HOW WE MET',           place:'THE FIRST GLANCE'},
-  {file:'gardens-by-the-bay.png', title:'CHAPTER II • THE PROPOSAL',        place:'THE MOMENT'},
-  {file:'merlion.png',            title:'CHAPTER III • THE ENGAGEMENT',     place:'THE PROMISE'},
-  {file:'buddha-tooth.png',       title:'CHAPTER IV • HALDI &amp; MEHENDI', place:'THE TRADITIONS'},
-  {file:'joo-chiat.png',          title:'CHAPTER V • THE SANGEET NIGHT',    place:'THE CELEBRATION'},
-  {file:'lau-pa-sat.png',         title:'CHAPTER VI • THE WEDDING VOWS',    place:'THE CEREMONY'},
-  {file:'marina-bay-skyline.png', title:'CHAPTER VII • THE RECEPTION',      place:'THE FEAST'},
-  {file:'singapore-river.png',    title:'CHAPTER VIII • THE HONEYMOON',     place:'THE JOURNEY'},
-  {file:'botanic-gardens.png',    title:'CHAPTER IX • FOREVER &amp; ALWAYS', place:'TOGETHER ALWAYS'}
+  {file:'marina-bay-sands.png',   title:'CHAPTER I • WELCOME',           place:'THE FIRST GLANCE'},
+  {file:'gardens-by-the-bay.png', title:'CHAPTER II • WHO IS INCOMING',        place:'THE MOMENT'},
+  /*{file:'merlion.png',            title:'CHAPTER III • THE ENGAGEMENT',     place:'THE PROMISE'},*/
+  // {file:'buddha-tooth.png',       title:'CHAPTER IV • HALDI &amp; MEHENDI', place:'THE TRADITIONS'},
+  {file:'joo-chiat.png',          title:'CHAPTER III • MEMORIES OF 5TH MONTH',    place:'THE CELEBRATION'},
+  {file:'lau-pa-sat.png',         title:'CHAPTER IV • THIRD MONTH CEREMONY',    place:'THE CEREMONY'},
+  {file:'marina-bay-skyline.png', title:'CHAPTER V • WELCOME ALL',      place:'THE FEAST'},
+  // {file:'singapore-river.png',    title:'CHAPTER VIII • THE HONEYMOON',     place:'THE JOURNEY'},
+  // {file:'botanic-gardens.png',    title:'CHAPTER IX • FOREVER &amp; ALWAYS', place:'TOGETHER ALWAYS'}
 ];
 PAGES.forEach(p=>p.url=DIR+p.file);
 const M=PAGES.length;
