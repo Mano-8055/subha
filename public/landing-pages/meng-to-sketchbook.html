@@ -845,7 +845,7 @@ button{font:inherit}
         <circle cx="12" cy="12" r="9"/>
         <polyline points="12 7 12 12 15.5 14"/>
       </svg>
-      <span id="eventTime">10:00 AM – 1:00 PM IST</span>
+      <span id="eventTime">10:30 AM – 12:00 PM IST</span>
     </span>
   </div>
 </div>
@@ -1446,6 +1446,55 @@ function initTurnCue(){
     return originalEndIntro.apply(this,arguments);
   };
 }
+
+/* ------------------------------------------- scroll-linked page turns — mobile */
+const SCROLL_MQ = matchMedia('(max-width: 640px)');
+let scrollOn = false;
+function setScrollOn(m){ scrollOn = m.matches; }
+SCROLL_MQ.addEventListener('change', setScrollOn);
+setScrollOn(SCROLL_MQ);
+
+const hero = document.getElementById('sketchbook');
+let scrollRAF = null;
+
+/* On mobile, scrolling through the sketchbook hero turns the book's pages
+   along with the scroll — flipping through it like a real book — until the
+   hero scrolls out of view and the sections below take over. Taps, drags and
+   the intro riffle still work as before; scroll-turning yields to them. */
+function scrollTurn(){
+  if (!scrollOn || introOn || REDUCED || drag || turn) return;
+  const r = hero.getBoundingClientRect();
+  if (!r || r.height <= 0) return;
+  /* how far the hero has been scrolled past the top of the viewport */
+  const progress = Math.max(0, Math.min(1, -r.top / r.height));
+  const pos = progress * (M - 1);
+  const cur = Math.min(M - 1, Math.floor(pos));
+  const seg = Math.max(0, Math.min(1, pos - cur));
+
+  if (cur >= M - 1){
+    if (idx !== M - 1){ idx = M - 1; turn = null; paint(); }
+    return;
+  }
+
+  if (!turn || turn.from !== cur || turn.dir !== 'next'){
+    if (turn){ idx = turn.to; turn = null; }
+    idx = cur;
+    startTurn('next', seg);
+  }
+  turn.t = seg;
+  applyTurn(seg);
+  marks();
+}
+function scrollTick(){
+  scrollRAF = null;
+  scrollTurn();
+  const r = hero.getBoundingClientRect();
+  if (scrollOn && r.top < 0 && r.top > -r.height) scrollRAF = requestAnimationFrame(scrollTick);
+}
+addEventListener('scroll', () => {
+  if (!scrollOn) return;
+  if (scrollRAF === null) scrollRAF = requestAnimationFrame(scrollTick);
+}, {passive: true});
 
 /* ------------------------------------------------------------- device notice — auto-hide after 5s */
 function initDeviceNotice(){
